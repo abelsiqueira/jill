@@ -18,6 +18,12 @@ jobs:
         jlversion: [1.10.12, 1.11.9, 1.12.7, 1.13.0-rc4]
         os: [ubuntu-latest, macos-latest]
         sudo: ["", "sudo"]
+        # macOS runners are scarce: test only the oldest and newest version there
+        exclude:
+          - os: macos-latest
+            jlversion: 1.11.9
+          - os: macos-latest
+            jlversion: 1.12.7
 
     steps:
       - name: Clone repo
